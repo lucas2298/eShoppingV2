@@ -1,0 +1,41 @@
+# Rider / JetBrains
+.idea/
+*.iml
+*.iws
+.idea_modules/
+
+# Rider caches
+out/
+workspace.xml
+tasks.xml
+usage.statistics.xml
+dictionaries/
+shelf/
+
+# .NET build outputs
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.userprefs
+*.dotCover
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Rider temporary files
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VSCode (nếu có)
+.vscode/
