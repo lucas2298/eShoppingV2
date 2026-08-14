@@ -9,15 +9,17 @@ builder.Services.AddSwaggerGen(c =>
     c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo { Title = "Catalog.API", Version = "v1" });
 });
 
+var programAssembly = typeof(Program).Assembly;
+
 // Add services to the container.
 builder.Services.AddCarter();
 builder.Services.AddMediatR(c =>
 {
-    c.RegisterServicesFromAssembly(typeof(Program).Assembly);
+    c.RegisterServicesFromAssembly(programAssembly);
     c.AddOpenBehavior(typeof(BuildingBlocks.Behaviors.ValidationBehavior<,>));
 });
 
-builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+builder.Services.AddValidatorsFromAssembly(programAssembly);
 
 builder.Services.AddMarten(opts => { opts.Connection(builder.Configuration.GetConnectionString("Database")!); })
     .UseLightweightSessions();
