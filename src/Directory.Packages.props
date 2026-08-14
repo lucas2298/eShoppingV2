@@ -1,22 +1,48 @@
 <Project>
+    <ItemGroup>
+        <PackageVersion Include="MediatR" Version="12.2.0"/>
+        <PackageVersion Include="AutoMapper" Version="13.0.1"/>
+        <PackageVersion Include="Asp.Versioning.Mvc" Version="8.1.0"/>
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9"/>
+        <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerGen" Version="9.0.4"/>
+        <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="9.0.4"/>
+        <PackageVersion Include="Serilog.AspNetCore" Version="9.0.0"/>
+        <PackageVersion Include="AspNetCore.HealthChecks.UI.Client" Version="9.0.0"/>
+        <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="9.0.9"/>
+        <PackageVersion Include="Newtonsoft.Json" Version="13.0.4"/>
+        <PackageVersion Include="Carter" Version="9.0.0"/>
+        <PackageVersion Include="Mapster" Version="7.4.0"/>
+        <PackageVersion Include="Marten" Version="8.16.1"/>
+        <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1"/>
+    </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556" PrivateAssets="All"/>
     </ItemGroup>
 
     <ItemGroup Condition="($(MSBuildProjectName.EndsWith('API')) or $(MSBuildProjectName.EndsWith('Application'))) and $(MSBuildProjectFullPath.Contains('Services'))">
-        <PackageReference Include="MediatR" Version="12.2.0"/>
-        <PackageReference Include="AutoMapper" Version="13.0.1"/>
+        <PackageReference Include="MediatR"/>
+        <PackageReference Include="AutoMapper"/>
+    </ItemGroup>
+
+    <!-- Application projects reference BuildingBlocks -->
+    <ItemGroup Condition="$(MSBuildProjectName.EndsWith('BuildingBlocks'))">
+        <PackageReference Include="MediatR"/>
+        <PackageReference Include="AutoMapper"/>
+        <PackageReference Include="Carter"/>
+        <PackageReference Include="FluentValidation.DependencyInjectionExtensions"/>
     </ItemGroup>
 
     <!-- Application projects reference Core -->
     <ItemGroup Condition="$(MSBuildProjectName.EndsWith('API')) and $(MSBuildProjectFullPath.Contains('Services'))">
-        <PackageReference Include="Asp.Versioning.Mvc" Version="8.1.0"/>
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9"/>
-        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="9.0.4"/>
-        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="9.0.4"/>
-        <PackageReference Include="Serilog.AspNetCore" Version="9.0.0"/>
-        <PackageReference Include="AspNetCore.HealthChecks.UI.Client" Version="9.0.0" />
+        <PackageReference Include="Asp.Versioning.Mvc"/>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi"/>
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen"/>
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI"/>
+        <PackageReference Include="Serilog.AspNetCore"/>
+        <PackageReference Include="AspNetCore.HealthChecks.UI.Client"/>
+        <PackageReference Include="Carter"/>
+        <PackageReference Include="Mapster"/>
     </ItemGroup>
 
     <!-- Application projects reference Core -->
@@ -25,8 +51,8 @@
 
     <!-- Infrastructure projects reference Application and Core -->
     <ItemGroup Condition="$(MSBuildProjectName.EndsWith('Infrastructure')) and $(MSBuildProjectFullPath.Contains('Services'))">
-        <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="9.0.9"/>
-        <PackageReference Include="Newtonsoft.Json" Version="13.0.4"/>
+        <PackageReference Include="Microsoft.Extensions.Configuration.Binder"/>
+        <PackageReference Include="Newtonsoft.Json"/>
     </ItemGroup>
 
 </Project>

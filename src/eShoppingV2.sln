@@ -18,9 +18,30 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{19
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WebApps", "WebApps", "{2A13D577-2DA6-4D03-8B3A-AC17C16558AB}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Catalog", "Catalog", "{C8E17BC9-AF65-4F34-9029-EE3B3762770B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Catalog.API", "Services\Catalog\Catalog.API\Catalog.API.csproj", "{2F676606-63A4-4705-8D38-DF8D63243186}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuildingBlocks", "BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj", "{92E40E69-48F4-49C6-B637-9F6236ABD567}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C8E17BC9-AF65-4F34-9029-EE3B3762770B} = {19664861-A960-43EC-A2AF-C948008EB914}
+		{2F676606-63A4-4705-8D38-DF8D63243186} = {C8E17BC9-AF65-4F34-9029-EE3B3762770B}
+		{92E40E69-48F4-49C6-B637-9F6236ABD567} = {12F74996-64B9-468B-8751-50366D8B73A1}
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2F676606-63A4-4705-8D38-DF8D63243186}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F676606-63A4-4705-8D38-DF8D63243186}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F676606-63A4-4705-8D38-DF8D63243186}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F676606-63A4-4705-8D38-DF8D63243186}.Release|Any CPU.Build.0 = Release|Any CPU
+		{92E40E69-48F4-49C6-B637-9F6236ABD567}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92E40E69-48F4-49C6-B637-9F6236ABD567}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92E40E69-48F4-49C6-B637-9F6236ABD567}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92E40E69-48F4-49C6-B637-9F6236ABD567}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

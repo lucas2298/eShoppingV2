@@ -15,17 +15,20 @@
     <ItemGroup Condition="$(MSBuildProjectName.EndsWith('API')) and $(MSBuildProjectFullPath.Contains('Services'))">
         <ProjectReference Include="..\*.Application\*.csproj" />
         <ProjectReference Include="..\*.Infrastructure\*.csproj" />
+        <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj" />
     </ItemGroup>
     
     <!-- Application projects reference Core -->
     <ItemGroup Condition="$(MSBuildProjectName.EndsWith('Application')) and $(MSBuildProjectFullPath.Contains('Services'))">
         <ProjectReference Include="..\*.Core\*.csproj" />
+        <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj" />
     </ItemGroup>
     
     <!-- Infrastructure projects reference Application and Core -->
     <ItemGroup Condition="$(MSBuildProjectName.EndsWith('Infrastructure')) and $(MSBuildProjectFullPath.Contains('Services'))">
         <ProjectReference Include="..\*.Application\*.csproj" />
         <ProjectReference Include="..\*.Core\*.csproj" />
+        <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj" />
     </ItemGroup>
     
 </Project>
