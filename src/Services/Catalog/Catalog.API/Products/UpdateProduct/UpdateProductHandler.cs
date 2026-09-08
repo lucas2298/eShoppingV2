@@ -1,14 +1,6 @@
-using MediatR;
+using Catalog.API.Exceptions;
 
 namespace Catalog.API.Products.UpdateProduct;
-
-public record UpdateProductCommand(
-    Guid Id,
-    string Name,
-    string Description,
-    decimal Price,
-    List<string> Category,
-    string ImageFile) : ICommand<UpdateProductResult>;
 
 public record UpdateProductResult(bool IsSuccess);
 
@@ -17,13 +9,7 @@ public class UpdateProductHandler(
 {
     public async Task<UpdateProductResult> Handle(UpdateProductCommand command, CancellationToken cancellationToken)
     {
-        var product = await session.LoadAsync<Product>(command.Id, cancellationToken);
-
-        if (product is null)
-        {
-            throw new Exception($"Product with ID {command.Id} not found.");
-        }
-
+        var product = await session.LoadAsync<Product>(command.Id, cancellationToken) ?? throw new ProductNotFoundException(command.Id);
         product.Name = command.Name;
         product.Description = command.Description;
         product.Price = command.Price;

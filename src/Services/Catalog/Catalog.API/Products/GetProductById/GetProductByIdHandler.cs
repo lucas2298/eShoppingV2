@@ -1,3 +1,4 @@
+using Catalog.API.Exceptions;
 using MediatR;
 
 namespace Catalog.API.Products.GetProductById;
@@ -13,11 +14,6 @@ public class GetProductByIdHandler(IDocumentSession session)
     {
         var product = await session.LoadAsync<Product>(request.Id, cancellationToken);
 
-        if (product == null)
-        {
-            throw new Exception("Product not found");
-        }
-
-        return new GetProductByIdResult(product);
+        return product == null ? throw new ProductNotFoundException(request.Id) : new GetProductByIdResult(product);
     }
 }

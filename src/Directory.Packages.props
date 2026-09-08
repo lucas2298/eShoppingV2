@@ -18,11 +18,7 @@
         <PackageVersion Include="Mapster" Version="7.4.0"/>
         <PackageVersion Include="Marten" Version="8.16.1"/>
         <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1"/>
-        <PackageVersion Include="StyleCop.Analyzers" Version="1.1.118"/>
-    </ItemGroup>
-
-    <ItemGroup>
-        <PackageReference Include="StyleCop.Analyzers" PrivateAssets="All"/>
+        <PackageVersion Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0"/>
     </ItemGroup>
 
     <ItemGroup Condition="($(MSBuildProjectName.EndsWith('API')) or $(MSBuildProjectName.EndsWith('Application'))) and $(MSBuildProjectFullPath.Contains('Services'))">
