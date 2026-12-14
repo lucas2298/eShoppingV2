@@ -6,7 +6,15 @@
       "version": "11.2.1",
       "commands": [
         "dotnet-sonarscanner"
-      ]
+      ],
+      "rollForward": false
+    },
+    "powershell": {
+      "version": "7.5.4",
+      "commands": [
+        "pwsh"
+      ],
+      "rollForward": false
     }
   }
 }

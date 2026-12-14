@@ -6,7 +6,7 @@ public record GetProductsQuery(int Page = 1, int PageSize = 10) : IQuery<GetProd
 
 public record GetProductsResult(IEnumerable<Product> Products);
 
-public class GetProductsQueryHandler(IDocumentSession session, ILogger<GetProductsQueryHandler> logger)
+public class GetProductsQueryHandler(IDocumentSession session)
     : IQueryHandler<GetProductsQuery, GetProductsResult>
 {
     public async Task<GetProductsResult> Handle(GetProductsQuery request, CancellationToken cancellationToken)

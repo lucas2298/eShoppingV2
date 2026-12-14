@@ -7,7 +7,6 @@
     <ItemGroup>
         <PackageReference Include="Marten"/>
         <PackageReference Include="AspNetCore.HealthChecks.NpgSql"/>
-        <PackageReference Include="AspNetCore.HealthChecks.UI.Client"/>
     </ItemGroup>
 
     <ItemGroup>

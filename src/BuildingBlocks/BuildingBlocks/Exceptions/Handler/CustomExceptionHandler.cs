@@ -5,15 +5,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
 namespace BuildingBlocks.Exceptions.Handler;
-public class CustomExceptionHandler
+public partial class CustomExceptionHandler
     (ILogger<CustomExceptionHandler> logger)
     : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
-        logger.LogError(
-            "Error Message: {exceptionMessage}, Time of occurrence {time}",
-            exception.Message, DateTime.UtcNow);
+        LogException(logger, exception.Message, DateTime.UtcNow);
 
         var (detail, title, statusCode) = exception switch
         {
@@ -69,4 +67,13 @@ public class CustomExceptionHandler
         await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken: cancellationToken);
         return true;
     }
+
+    [LoggerMessage(
+        EventId = 1000,
+        Level = LogLevel.Error,
+        Message = "Error Message: {ExceptionMessage}, Time of occurrence {Time}")]
+    private static partial void LogException(
+        ILogger logger,
+        string exceptionMessage,
+        DateTime time);
 }

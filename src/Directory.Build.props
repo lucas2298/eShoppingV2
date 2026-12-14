@@ -1,37 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-    <PropertyGroup Label="NuspecSettings">
-        <Company>Lucas</Company>
-        <Authors>$(Company)</Authors>
-        <Copyright>Copyright © $(Company) $([System.DateTime]::Now.Year)</Copyright>
-        <Trademark>$(Company)™</Trademark>
-        <Product>$(Company) Projects</Product>
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+
+        <Configurations>Debug;Release;Production</Configurations>
+
+        <!-- C# -->
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+
+        <!-- Build -->
+        <Deterministic>true</Deterministic>
+        <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+
+        <!-- Code Analysis -->
+        <EnableNETAnalyzers>true</EnableNETAnalyzers>
+        <AnalysisLevel>latest-recommended</AnalysisLevel>
+        <RunAnalyzersDuringLiveAnalysis>true</RunAnalyzersDuringLiveAnalysis>
+        <RunAnalyzersDuringBuild>true</RunAnalyzersDuringBuild>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+        <!-- Warnings -->
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     </PropertyGroup>
 
-    <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>
-        <Configurations>Debug;Release;Production</Configurations>
-        <NoWarn>1591;1701;1702;8032;NU1701;AD0001;NU5128;NU1603;IDE0090;IDE0060</NoWarn>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
-        <Deterministic>true</Deterministic>
-        <RestoreIgnoreFailedSource>true</RestoreIgnoreFailedSource>
-        <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
-        <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
-        <RunAnalyzersDuringLiveAnalysis>True</RunAnalyzersDuringLiveAnalysis>
-        <RunAnalyzersDuringBuild>True</RunAnalyzersDuringBuild>
-        <EnableNETAnalyzers>True</EnableNETAnalyzers>
-        <Optimize>True</Optimize>
-        <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-        <Nullable>enable</Nullable>
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+        <Optimize>false</Optimize>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <Optimize>true</Optimize>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Production'">
+        <Optimize>true</Optimize>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+        <Optimize>false</Optimize>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <Optimize>true</Optimize>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Production'">
+        <Optimize>true</Optimize>
     </PropertyGroup>
 
     <PropertyGroup Label="ConfigFiles">
         <EditorConfigFile Condition=" '$(EditorConfigFile)' == '' ">$([MSBuild]::GetPathOfFileAbove('.editorconfig',
-            $(MSBuildProjectDirectory)))</EditorConfigFile>
+            $(MSBuildProjectDirectory)))
+        </EditorConfigFile>
     </PropertyGroup>
 
     <ItemGroup Label="ConfigFiles">
-        <None Condition="Exists('$(EditorConfigFile)')" Include="$(EditorConfigFile)" Visible="false" />
+        <None Condition="Exists('$(EditorConfigFile)')" Include="$(EditorConfigFile)" Visible="false"/>
     </ItemGroup>
 </Project>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <ItemGroup>
-        <None Include="**\*.sql" CopyToOutputDirectory="PreserveNewest" />
-        <None Remove="bin\**" />
-        <None Remove="obj\**" />
+        <None Include="**\*.sql" CopyToOutputDirectory="PreserveNewest"/>
+        <None Remove="bin\**"/>
+        <None Remove="obj\**"/>
     </ItemGroup>
 
     <PropertyGroup Condition="'$(TestProject)' == 'true' or '$(OutputType)' == 'Exe'">
@@ -13,22 +13,22 @@
     <!-- Generic project reference rules for Services -->
     <!-- API projects reference Application and Infrastructure -->
     <ItemGroup Condition="$(MSBuildProjectName.EndsWith('API')) and $(MSBuildProjectFullPath.Contains('Services'))">
-        <ProjectReference Include="..\*.Application\*.csproj" />
-        <ProjectReference Include="..\*.Infrastructure\*.csproj" />
-        <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj" />
+        <ProjectReference Include="..\*.Application\*.csproj"/>
+        <ProjectReference Include="..\*.Infrastructure\*.csproj"/>
+        <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj"/>
     </ItemGroup>
-    
+
     <!-- Application projects reference Core -->
     <ItemGroup Condition="$(MSBuildProjectName.EndsWith('Application')) and $(MSBuildProjectFullPath.Contains('Services'))">
-        <ProjectReference Include="..\*.Core\*.csproj" />
-        <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj" />
+        <ProjectReference Include="..\*.Core\*.csproj"/>
+        <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj"/>
     </ItemGroup>
-    
+
     <!-- Infrastructure projects reference Application and Core -->
     <ItemGroup Condition="$(MSBuildProjectName.EndsWith('Infrastructure')) and $(MSBuildProjectFullPath.Contains('Services'))">
-        <ProjectReference Include="..\*.Application\*.csproj" />
-        <ProjectReference Include="..\*.Core\*.csproj" />
-        <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj" />
+        <ProjectReference Include="..\*.Application\*.csproj"/>
+        <ProjectReference Include="..\*.Core\*.csproj"/>
+        <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks\BuildingBlocks.csproj"/>
     </ItemGroup>
-    
+
 </Project>

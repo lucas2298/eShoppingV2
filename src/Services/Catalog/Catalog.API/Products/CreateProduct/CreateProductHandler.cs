@@ -2,7 +2,7 @@ namespace Catalog.API.Products.CreateProduct;
 
 public record CreateProductResult(Guid Id);
 
-internal class CreateProductHandler(IDocumentSession session)
+public class CreateProductHandler(IDocumentSession session)
     : ICommandHandler<CreateProductCommand, CreateProductResult>
 {
     public async Task<CreateProductResult> Handle(CreateProductCommand request, CancellationToken cancellationToken)
